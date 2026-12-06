@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Transfer of Weisfeiler-Leman equivalence under graph operations, formalized in Lean 4"
+  description: >-
+    A complete Lean 4 formalization of the main results of D. Kunisky and
+    H. Sawczuk, Transfer of Weisfeiler-Leman equivalence under graph operations
+    (arXiv:2611.05366v1). Graphs H1 and H2 are WL(k)-equivalent when every
+    graph of treewidth at most k has as many homomorphisms into H1 as into H2.
+    The transfer parameter of a graph operation is the least t such that
+    WL(t)-equivalence of H1 and H2 implies WL(k)-equivalence of their images.
+    The library proves that it equals 1 for the line graph at k = 1 and 2k+1
+    for k >= 2 (Theorem 1.3), and the three bounds of Theorem 1.5 for the
+    (r,S)-line graphs, whose vertices are the r-cliques of H. Upper bounds come
+    from gadget expansions of homomorphism counts and their treewidth; lower
+    bounds from explicit witness graphs and, in place of the paper's
+    linear-combination argument, Dedekind's lemma on tensor products. Neuen's
+    theorem, which the paper cites, is proved in full: graphs of treewidth at
+    most k form a homomorphism-distinguishing closed class, by a static
+    Duplicator strategy on CFI graphs over F and the hard direction of the
+    Seymour-Thomas treewidth duality theorem. Every statement is checked
+    against a Mathlib-only restatement with leanprover/comparator, and the
+    library uses only Lean's standard axioms.
+  authors:
+    - "Dmitriy Kunisky"
+    - "Hamilton Sawczuk"
+  responsible_maintainers:
+    - "Dmitriy Kunisky"
+  affiliations:
+    - "Dmitriy Kunisky: Department of Applied Mathematics & Statistics, Johns Hopkins University"
+    - "Hamilton Sawczuk: Department of Applied Mathematics & Statistics, Johns Hopkins University"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+
+sources:
+  - title: "Transfer of Weisfeiler-Leman equivalence under graph operations"
+    authors:
+      - "Dmitriy Kunisky"
+      - "Hamilton Sawczuk"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      arXiv:2611.05366 (v1, whose numbering the formalization cites). The 28
+      deviations are listed in docs/ERRATA-AND-DEVIATIONS.md; no erratum
+      affects a main result.
+    author_endorsement: "author-formalized"
+  - title: "Homomorphism-distinguishing closedness for graphs of bounded tree-width"
+    authors:
+      - "Daniel Neuen"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      arXiv:2304.07011 (v2), Theorem 1.2, cited by the main paper as Theorem
+      2.7. Proved by a different route; see docs/ERRATA-AND-DEVIATIONS.md.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalized and proved: Theorem 1.3 (both cases), the three items of
+    Theorem 1.5, and Neuen's theorem. Each step of the paper's proofs is
+    either formalized or replaced by a different route, as recorded in
+    docs/ERRATA-AND-DEVIATIONS.md. Not formalized: the second sentence of Theorem 2.7 (Seppelt's
+    Lemma 6, which the proofs avoid), Lemma 5.20 (sufficient conditions for the
+    sign condition, which item 3 assumes as in the paper), and the alternative
+    arguments the paper mentions but does not use.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: >-
+        Claude Code (Anthropic), following Scott Armstrong's Lean
+        autoformalization skills
+        (https://github.com/scottnarmstrong/LeanAutoformalizationSkills).
+        Claude Opus 5.5 drafted the statements, wrote the proofs, and ran
+        separate agents for statement and proof audits.
+      tool_setup: >-
+        Lake builds with Lean v4.34.1 and Mathlib at commit d13f23b. The six
+        main statements and the four definitions they use were approved by
+        the authors after two independent agent audits against the paper,
+        before the proofs were accepted. The Mathlib-only restatement is checked with
+        leanprover/comparator (Lean kernel and NanoDa replay).
+  notes: >-
+    Lean code was written with the listed AI model under the authors'
+    supervision. The Lean kernel checks the formal proofs; the library contains
+    no sorry and no custom axiom.
+
+review:
+  status: "author-approved-statements"
+  reviewers:
+    - "Dmitriy Kunisky"
+    - "Hamilton Sawczuk"
+  notes: >-
+    The authors approved the main statements. Separate agent audits checked
+    them against the paper before approval. This is not external peer review.
+
+alignment:
+  namespace: "WLTransfer"
+  statements:
+    - source: "Kunisky-Sawczuk, Theorem 1.3, case k = 1"
+      lean: "WLTransfer.isLeast_wlTransfer_lineGraph_one"
+      module: "WLTransfer.Frozen.LineGraphOne"
+      status: "proved"
+    - source: "Kunisky-Sawczuk, Theorem 1.3, case k >= 2"
+      lean: "WLTransfer.isLeast_wlTransfer_lineGraph_of_two_le"
+      module: "WLTransfer.Frozen.LineGraphOfTwoLe"
+      status: "proved"
+    - source: "Kunisky-Sawczuk, Theorem 1.5, item 1"
+      lean: "WLTransfer.wlTransfer_rsLineGraph_bounds"
+      module: "WLTransfer.Frozen.RSLineGraphBounds"
+      status: "proved"
+    - source: "Kunisky-Sawczuk, Theorem 1.5, item 2"
+      lean: "WLTransfer.isLeast_wlTransfer_rsLineGraph_of_le"
+      module: "WLTransfer.Frozen.RSLineGraphOfLe"
+      status: "proved"
+    - source: "Kunisky-Sawczuk, Theorem 1.5, item 3"
+      lean: "WLTransfer.two_mul_sub_two_mem_lowerBounds_wlTransfer_rsLineGraph"
+      module: "WLTransfer.Frozen.RSLineGraphCycle"
+      status: "proved"
+    - source: "Neuen, Theorem 1.2 (Kunisky-Sawczuk, Theorem 2.7, first sentence)"
+      lean: "HomIndist.exists_wlEquiv_homCount_ne_of_not_treewidthLE"
+      module: "HomIndist.Frozen.Neuen"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, Lake, leanprover/comparator and NanoDa, with Scott
+  Armstrong's Lean autoformalization skills.

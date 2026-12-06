@@ -1,0 +1,18 @@
+{
+  "challenge_module": "WLTransferChallenges.Challenge",
+  "solution_module": "WLTransferChallenges.Solution",
+  "theorem_names": [
+    "WLTransfer.Challenge.exists_wlEquiv_homCount_ne_of_not_treewidthLE",
+    "WLTransfer.Challenge.isLeast_wlTransfer_lineGraph_one",
+    "WLTransfer.Challenge.isLeast_wlTransfer_lineGraph_of_two_le",
+    "WLTransfer.Challenge.wlTransfer_rsLineGraph_bounds",
+    "WLTransfer.Challenge.isLeast_wlTransfer_rsLineGraph_of_le",
+    "WLTransfer.Challenge.two_mul_sub_two_mem_lowerBounds_wlTransfer_rsLineGraph"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
